@@ -54,7 +54,7 @@ h2{text-align:center;font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:8px}
 .formbox label,.formbox fieldset{display:block;border:0;font-weight:600;margin-bottom:18px}
 .formbox legend{margin-bottom:2px}
 .formbox em{color:#c0392b;font-style:normal}
-.formbox input[type=email],.formbox input[type=text],.formbox textarea{width:100%;margin-top:6px;padding:12px 14px;font:inherit;font-weight:400;border:1px solid #bcd0e3;border-radius:12px;background:#fff}
+.formbox input[type=email],.formbox input[type=text],.formbox input[type=tel],.formbox select,.formbox textarea{width:100%;margin-top:6px;padding:12px 14px;font:inherit;font-weight:400;border:1px solid #bcd0e3;border-radius:12px;background:#fff}
 .stars{display:flex;flex-direction:row-reverse;justify-content:flex-end}
 .stars input{position:absolute;opacity:0;width:1px;height:1px}
 .formbox .stars label{margin:0;font-size:2.4rem;color:#b7c8da;cursor:pointer;padding:0 3px}
@@ -77,10 +77,20 @@ footer a{color:#fff;font-weight:700}
 nav b{white-space:nowrap}
 @media (max-width:640px){nav b{font-size:0}}
 header{scroll-margin-top:60px}
+.formbox fieldset{margin:0;padding:0;min-width:0}
+.formbox #rate,.formbox fieldset:first-child{margin-bottom:18px}
+.choice{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.formbox .choice label{flex:1;margin:0;cursor:pointer}
+.choice input{position:absolute;opacity:0}
+.choice span{display:block;text-align:center;padding:12px;border-radius:12px;border:2px solid #bcd0e3;background:#fff}
+.choice input:checked+span{border-color:var(--deep);background:var(--deep);color:#fff}
+.choice input:focus-visible+span{outline:3px solid var(--sky)}
+.hp{position:absolute;left:-9999px}
+#captcha{margin-bottom:14px}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="#top" aria-label="Back to top"><b><svg style="width:40px;height:40px;vertical-align:middle;margin-right:8px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="C&amp;J's Snow Shoveling logo"><circle cx="256" cy="256" r="248" fill="#0b1d33" stroke="#7fd0ff" stroke-width="12"/><g transform="translate(256 190) scale(.74) translate(-256 -230)"><g transform="rotate(-42 256 230)"><rect x="247" y="92" width="18" height="230" fill="#ffb020"/><rect x="232" y="62" width="48" height="36" rx="14" fill="none" stroke="#ffb020" stroke-width="14"/><path d="M214 310h84l-6 66q-2 16-18 16h-36q-16 0-18-16z" fill="#7fd0ff"/></g><g transform="rotate(42 256 230)"><rect x="247" y="92" width="18" height="230" fill="#ffb020"/><rect x="232" y="62" width="48" height="36" rx="14" fill="none" stroke="#ffb020" stroke-width="14"/><path d="M214 310h84l-6 66q-2 16-18 16h-36q-16 0-18-16z" fill="#7fd0ff"/></g></g><g transform="translate(256 104)" stroke="#fff" stroke-width="5.98" stroke-linecap="round" fill="none"><g transform="rotate(0)"><path d="M0 0V-46M0 -27.599999999999998l-11.5 -11.5M0 -27.599999999999998l11.5 -11.5"/></g><g transform="rotate(60)"><path d="M0 0V-46M0 -27.599999999999998l-11.5 -11.5M0 -27.599999999999998l11.5 -11.5"/></g><g transform="rotate(120)"><path d="M0 0V-46M0 -27.599999999999998l-11.5 -11.5M0 -27.599999999999998l11.5 -11.5"/></g><g transform="rotate(180)"><path d="M0 0V-46M0 -27.599999999999998l-11.5 -11.5M0 -27.599999999999998l11.5 -11.5"/></g><g transform="rotate(240)"><path d="M0 0V-46M0 -27.599999999999998l-11.5 -11.5M0 -27.599999999999998l11.5 -11.5"/></g><g transform="rotate(300)"><path d="M0 0V-46M0 -27.599999999999998l-11.5 -11.5M0 -27.599999999999998l11.5 -11.5"/></g></g><text x="256" y="388" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="104" fill="#fff">C<tspan fill="#ffb020">&amp;</tspan>J'S</text><text x="256" y="434" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="28" letter-spacing="2" fill="#7fd0ff">SNOW SHOVELING</text></svg>C&amp;J's Snow Shoveling</b></a><ul><li><a href="#prices">Prices</a></li><li><a href="#us">About us</a></li><li><a href="#book">Comments</a></li></ul></div></nav>
+<nav><div class="wrap"><a href="#top" aria-label="Back to top"><b><svg style="width:40px;height:40px;vertical-align:middle;margin-right:8px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="C&amp;J's Snow Shoveling logo"><circle cx="256" cy="256" r="248" fill="#0b1d33" stroke="#7fd0ff" stroke-width="12"/><g transform="translate(256 190) scale(.74) translate(-256 -230)"><g transform="rotate(-42 256 230)"><rect x="247" y="92" width="18" height="230" fill="#ffb020"/><rect x="232" y="62" width="48" height="36" rx="14" fill="none" stroke="#ffb020" stroke-width="14"/><path d="M214 310h84l-6 66q-2 16-18 16h-36q-16 0-18-16z" fill="#7fd0ff"/></g><g transform="rotate(42 256 230)"><rect x="247" y="92" width="18" height="230" fill="#ffb020"/><rect x="232" y="62" width="48" height="36" rx="14" fill="none" stroke="#ffb020" stroke-width="14"/><path d="M214 310h84l-6 66q-2 16-18 16h-36q-16 0-18-16z" fill="#7fd0ff"/></g></g><g transform="translate(256 104)" stroke="#fff" stroke-width="5.98" stroke-linecap="round" fill="none"><g transform="rotate(0)"><path d="M0 0V-46M0 -27.599999999999998l-11.5 -11.5M0 -27.599999999999998l11.5 -11.5"/></g><g transform="rotate(60)"><path d="M0 0V-46M0 -27.599999999999998l-11.5 -11.5M0 -27.599999999999998l11.5 -11.5"/></g><g transform="rotate(120)"><path d="M0 0V-46M0 -27.599999999999998l-11.5 -11.5M0 -27.599999999999998l11.5 -11.5"/></g><g transform="rotate(180)"><path d="M0 0V-46M0 -27.599999999999998l-11.5 -11.5M0 -27.599999999999998l11.5 -11.5"/></g><g transform="rotate(240)"><path d="M0 0V-46M0 -27.599999999999998l-11.5 -11.5M0 -27.599999999999998l11.5 -11.5"/></g><g transform="rotate(300)"><path d="M0 0V-46M0 -27.599999999999998l-11.5 -11.5M0 -27.599999999999998l11.5 -11.5"/></g></g><text x="256" y="388" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="104" fill="#fff">C<tspan fill="#ffb020">&amp;</tspan>J'S</text><text x="256" y="434" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="28" letter-spacing="2" fill="#7fd0ff">SNOW SHOVELING</text></svg>C&amp;J's Snow Shoveling</b></a><ul><li><a href="#prices">Prices</a></li><li><a href="#us">About us</a></li><li><a href="#book">Request</a></li></ul></div></nav>
 
 <header id="top">
  <div class="wrap">
@@ -89,7 +99,8 @@ header{scroll-margin-top:60px}
   <h1>If it snows,<br><span>we're your bro's.</span></h1>
   <p>Two Celina High School students who shovel driveways, and show up when others can't.</p>
   <div class="btns">
-   <a class="btn" href="sms:+16093676728">Text us</a>
+   <a class="btn" href="#book">Request service</a>
+   <a class="btn alt" href="sms:+16093676728">Text us</a>
    <a class="btn alt" href="tel:+16093676728">Call 609-367-6728</a>
   </div>
  </div>
@@ -127,31 +138,57 @@ header{scroll-margin-top:60px}
 </div></section>
 
 <section class="white" id="book"><div class="wrap">
- <h2>Comments &amp; questions</h2>
- <p class="sub">Rate us, ask a question or share a concern. To book, text <a href="sms:+16093676728"><b>609-367-6728</b></a>.</p>
+ <h2>Request service</h2>
+ <p class="sub">Book a shovel, leave a comment or ask a question. In a hurry? Text <a href="sms:+16093676728"><b>609-367-6728</b></a>.</p>
  <div class="card formbox">
-<form id="fb" action="https://docs.google.com/forms/d/e/1FAIpQLSeJvPF7OtUpQUzlvat5GPMAK0x9nkkUa6i1zrWPZkq_XmWJ3Q/formResponse" method="post" target="sink">
- <label>Email <em>*</em><input type="email" name="entry.248365373" autocomplete="email" required></label>
- <label>Name, first and last <em>*</em><input type="text" name="entry.1229852926" autocomplete="name" required></label>
- <fieldset><legend>How did we do? <em>*</em></legend><div class="stars">
-  <input type="radio" name="entry.441558331" id="s5" value="5" required><label for="s5" title="5 of 5">&#9733;<span>5 stars</span></label>
-  <input type="radio" name="entry.441558331" id="s4" value="4"><label for="s4" title="4 of 5">&#9733;<span>4 stars</span></label>
-  <input type="radio" name="entry.441558331" id="s3" value="3"><label for="s3" title="3 of 5">&#9733;<span>3 stars</span></label>
-  <input type="radio" name="entry.441558331" id="s2" value="2"><label for="s2" title="2 of 5">&#9733;<span>2 stars</span></label>
-  <input type="radio" name="entry.441558331" id="s1" value="1"><label for="s1" title="1 of 5">&#9733;<span>1 star</span></label>
+<form id="fb">
+ <fieldset><legend>What do you need?</legend><div class="choice">
+  <label><input type="radio" name="type" value="service" checked><span>Request service</span></label>
+  <label><input type="radio" name="type" value="comment"><span>Comment or question</span></label>
  </div></fieldset>
- <label>Questions, comments, concerns<textarea name="entry.703569856" rows="4"></textarea></label>
+ <label>Your name <em>*</em><input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+ <label>Email<input type="email" name="email" autocomplete="email" maxlength="100"></label>
+ <fieldset id="svc">
+  <label>Phone <em>*</em><input type="tel" name="phone" autocomplete="tel" maxlength="30" required></label>
+  <label>Street address <em>*</em><input type="text" name="address" autocomplete="street-address" maxlength="150" required></label>
+  <label>Driveway<select name="size"><option value="Double">Double car, $25</option><option value="Triple">Triple car, $40</option><option value="Repeat">Redo after more snow, half price</option><option value="Not sure">Not sure</option></select></label>
+  <label>Best day and time<input type="text" name="when" maxlength="100"></label>
+ </fieldset>
+ <fieldset id="rate" hidden disabled><legend>How did we do?</legend><div class="stars">
+  <input type="radio" name="rating" id="s5" value="5"><label for="s5">&#9733;<span>5 stars</span></label>
+  <input type="radio" name="rating" id="s4" value="4"><label for="s4">&#9733;<span>4 stars</span></label>
+  <input type="radio" name="rating" id="s3" value="3"><label for="s3">&#9733;<span>3 stars</span></label>
+  <input type="radio" name="rating" id="s2" value="2"><label for="s2">&#9733;<span>2 stars</span></label>
+  <input type="radio" name="rating" id="s1" value="1"><label for="s1">&#9733;<span>1 star</span></label>
+ </div></fieldset>
+ <label>Anything else?<textarea name="message" rows="4" maxlength="1000"></textarea></label>
+ <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+ <div id="captcha"></div>
  <button class="btn" type="submit">Send</button>
- <p class="alt-link">Trouble sending? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeJvPF7OtUpQUzlvat5GPMAK0x9nkkUa6i1zrWPZkq_XmWJ3Q/viewform" target="_blank" rel="noopener">Use the Google Form</a>.</p>
+ <p class="alt-link" id="status" role="status"></p>
 </form>
-<p id="thanks" role="status" hidden>Thanks! Your message is on its way.</p>
-<iframe name="sink" id="sink" title="form submission" hidden></iframe>
 <script>
-(()=>{const f=document.getElementById('fb');let sent=false;
-f.addEventListener('submit',()=>{sent=true;f.querySelector('button').disabled=true});
-document.getElementById('sink').addEventListener('load',()=>{if(sent){f.hidden=true;document.getElementById('thanks').hidden=false}})})();
+(()=>{
+const ENDPOINT='';          // Apps Script web app URL (ends in /exec)
+const TURNSTILE_SITEKEY=''; // optional Cloudflare Turnstile site key
+const f=document.getElementById('fb'),say=t=>document.getElementById('status').textContent=t,started=Date.now();
+const svc=document.getElementById('svc'),rate=document.getElementById('rate');
+f.addEventListener('change',e=>{if(e.target.name!=='type')return;const s=e.target.value==='service';svc.hidden=svc.disabled=!s;rate.hidden=rate.disabled=s});
+if(TURNSTILE_SITEKEY){const c=document.getElementById('captcha');c.className='cf-turnstile';c.dataset.sitekey=TURNSTILE_SITEKEY;const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js';s.async=true;document.head.appendChild(s)}
+f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!ENDPOINT){say('Online requests are not switched on yet. Please text or call 609-367-6728.');return}
+ const b=f.querySelector('button'),data=new URLSearchParams(new FormData(f));data.set('elapsed',Date.now()-started);
+ b.disabled=true;say('Sending...');
+ try{
+  const r=await(await fetch(ENDPOINT,{method:'POST',body:data})).json();
+  if(!r.ok)throw new Error(r.error);
+  f.reset();svc.hidden=svc.disabled=false;rate.hidden=rate.disabled=true;say("Got it, thanks! We'll be in touch.");
+ }catch(err){say((err instanceof TypeError||err instanceof SyntaxError||!err.message?'That did not send.':err.message)+' You can also text 609-367-6728.')}
+ b.disabled=false;if(window.turnstile)window.turnstile.reset();
+});
+})();
 </script>
-
  </div>
 </div></section>
 
