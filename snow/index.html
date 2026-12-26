@@ -93,6 +93,7 @@ header{scroll-margin-top:60px}
 .fine{text-align:center;color:var(--muted);font-size:.9rem;margin-top:14px}
 .formbox .check{display:flex;gap:10px;align-items:center}
 .check input{width:20px;height:20px}
+.worth{max-width:960px;margin:22px auto 0;text-align:center;font-size:1.05rem}
 </style>
 </head>
 <body>
@@ -118,12 +119,13 @@ header{scroll-margin-top:60px}
  <p class="sub">Snow shoveling*</p>
  <div class="grid">
   <div class="card price"><h3>Walking path*</h3><div class="amt">$20</div></div>
-  <div class="card price"><h3>Double car driveway*</h3><div class="amt">$30</div><p class="min">$30 minimum. If our work is worth more to you, you're welcome to pay more. Every extra dollar goes toward our goals!</p></div>
-  <div class="card price"><h3>Triple car driveway*</h3><div class="amt">$40</div></div>
+  <div class="card price"><h3>Double car driveway*</h3><div class="amt">$30</div></div>
+  <div class="card price"><h3>Triple car driveway*</h3><div class="amt">$50</div></div>
  </div>
+ <p class="worth"><b>All prices are minimums.</b> If our work is worth more to you on any service, you're welcome to pay more. Every extra dollar goes toward our goals!</p>
  <div class="addon"><b>Add de-icer (salt alternative)</b><br>Walking path +$5 &middot; Double driveway +$10 &middot; Triple driveway +$15</div>
  <p class="fine">*Snow only. Ice removal is priced by custom estimate.</p>
- <div class="deal"><strong>Snowed again after we shoveled?</strong><br>Text or call and we'll redo it for half price.</div>
+ <div class="deal"><strong>Snowed again after we shoveled?</strong><br>Text or call us. A follow-up re-shovel is at a discount.</div>
 </div></section>
 
 <section class="white" id="us"><div class="wrap">
@@ -160,7 +162,7 @@ header{scroll-margin-top:60px}
  <fieldset id="svc">
   <label>Phone <em>*</em><input type="tel" name="phone" autocomplete="tel" maxlength="30" required></label>
   <label>Street address <em>*</em><input type="text" name="address" autocomplete="street-address" maxlength="150" required></label>
-  <label>What needs clearing?<select name="size"><option value="Double">Double car driveway, $30 minimum</option><option value="Triple">Triple car driveway, $40</option><option value="Walking path">Walking path, $20</option><option value="Ice (estimate)">Ice, custom estimate</option><option value="Repeat">Redo after more snow, half price</option><option value="Not sure">Not sure</option></select></label>
+  <label>What needs clearing?<select name="size"><option value="Double">Double car driveway, $30 minimum</option><option value="Triple">Triple car driveway, $50 minimum</option><option value="Walking path">Walking path, $20 minimum</option><option value="Ice (estimate)">Ice, custom estimate</option><option value="Repeat">Re-shovel after more snow, discounted</option><option value="Not sure">Not sure</option></select></label>
   <label class="check"><input type="checkbox" name="deicer" value="Yes">Add de-icer</label>
   <label>Best day and time<input type="text" name="when" maxlength="100"></label>
  </fieldset>
