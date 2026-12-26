@@ -22,7 +22,7 @@ function doPost(e) {
   const d = {
     type: get('type') === 'service' ? 'service' : 'comment',
     name: get('name'), phone: get('phone', 30), email: get('email'),
-    address: get('address', 150), size: get('size', 30), when: get('when'),
+    address: get('address', 150), size: get('size', 30), deicer: get('deicer', 3), when: get('when'),
     rating: get('rating', 1), message: get('message', 1000)
   };
 
