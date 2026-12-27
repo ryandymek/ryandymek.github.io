@@ -46,7 +46,7 @@ function doPost(e) {
     const cache = CacheService.getScriptCache();
     const key = 'count-' + new Date().toISOString().slice(0, 13);
     const count = Number(cache.get(key) || 0);
-    if (count >= MAX_PER_HOUR) return reply(false, 'We are swamped. Please text or call us.');
+    if (count >= MAX_PER_HOUR) return reply(false, 'We are swamped. Please text us.');
     cache.put(key, String(count + 1), 3600);
     log(d);
   } finally {

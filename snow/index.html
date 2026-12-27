@@ -108,7 +108,6 @@ header{scroll-margin-top:60px}
   <div class="btns">
    <a class="btn" href="#book">Request service</a>
    <a class="btn alt" href="sms:+16093676728">Text us</a>
-   <a class="btn alt" href="tel:+16093676728">Call 609-367-6728</a>
   </div>
  </div>
  <svg class="drift" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#eaf5fd" d="M0 40C150 0 280 70 450 40S750 5 1000 35V70H0Z"/></svg>
@@ -125,7 +124,7 @@ header{scroll-margin-top:60px}
  <p class="worth"><b>All prices are minimums.</b> If our work is worth more to you on any service, you're welcome to pay more. Every extra dollar goes toward our goals!</p>
  <div class="addon"><b>Add de-icer (salt alternative)</b><br>Walking path +$5 &middot; Double driveway +$10 &middot; Triple driveway +$15</div>
  <p class="fine">*Snow only. Ice removal is priced by custom estimate.</p>
- <div class="deal"><strong>Snowed again after we shoveled?</strong><br>Text or call us. A follow-up re-shovel is at a discount.</div>
+ <div class="deal"><strong>Snowed again after we shoveled?</strong><br>Text us. A follow-up re-shovel is at a discount.</div>
 </div></section>
 
 <section class="white" id="us"><div class="wrap">
@@ -142,7 +141,7 @@ header{scroll-margin-top:60px}
  <h2>How it works</h2>
  <p class="sub">Three steps to a clear driveway.</p>
  <div class="steps">
-  <div class="card"><i>1</i><h3>Reach out</h3><p>Text or call us.</p></div>
+  <div class="card"><i>1</i><h3>Reach out</h3><p>Text us.</p></div>
   <div class="card"><i>2</i><h3>We confirm</h3><p>We'll agree on a time with you.</p></div>
   <div class="card"><i>3</i><h3>We shovel</h3><p>You stay warm inside.</p></div>
  </div>
@@ -189,7 +188,7 @@ f.addEventListener('change',e=>{if(e.target.name!=='type')return;const s=e.targe
 if(TURNSTILE_SITEKEY){const c=document.getElementById('captcha');c.className='cf-turnstile';c.dataset.sitekey=TURNSTILE_SITEKEY;const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js';s.async=true;document.head.appendChild(s)}
 f.addEventListener('submit',async e=>{
  e.preventDefault();
- if(!ENDPOINT){say('Online requests are not switched on yet. Please text or call 609-367-6728.');return}
+ if(!ENDPOINT){say('Online requests are not switched on yet. Please text 609-367-6728.');return}
  const b=f.querySelector('button'),data=new URLSearchParams(new FormData(f));data.set('elapsed',Date.now()-started);
  b.disabled=true;say('Sending...');
  try{
@@ -204,8 +203,8 @@ f.addEventListener('submit',async e=>{
  </div>
 </div></section>
 
-<footer>C&amp;J's Carter Ranch Snow Shoveling<br>Call or text <a href="tel:+16093676728">609-367-6728</a>. Thanks!</footer>
-<div class="bar"><a class="btn" href="sms:+16093676728">Text us</a><a class="btn" href="tel:+16093676728">Call</a></div>
+<footer>C&amp;J's Carter Ranch Snow Shoveling<br>Text <a href="sms:+16093676728">609-367-6728</a>. Thanks!</footer>
+<div class="bar"><a class="btn" href="sms:+16093676728">Text us</a></div>
 <script>
 const h=document.getElementById('top');
 for(let i=0;i<35;i++){const f=document.createElement('span');f.className='flake';f.textContent='\u2022';f.setAttribute('aria-hidden','true');f.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*16}px;opacity:${.3+Math.random()*.6};animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s`;h.appendChild(f)}
